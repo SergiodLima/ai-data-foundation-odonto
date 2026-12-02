@@ -1,0 +1,27 @@
+# Declarative Automation Bundle (antes chamado Databricks Asset Bundle)
+# Define o projeto como código: o que sobe para o workspace e o job que roda o pipeline.
+#
+#   databricks bundle validate          # confere a configuração
+#   databricks bundle deploy -t dev     # sobe os notebooks e cria/atualiza o job
+#   databricks bundle run ai_data_foundation -t dev   # executa o pipeline completo
+
+bundle:
+  name: ai-data-foundation-odonto
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - tests/**
+    - docs/**
+    - "*.zip"
+
+targets:
+  dev:
+    mode: development       # prefixa os recursos com [dev seu_usuario] e pausa agendamentos
+    default: true
+    workspace:
+      # Perfil criado com: databricks auth login --host https://SEU-WORKSPACE.cloud.databricks.com --profile free
+      # A credencial fica no seu computador (~/.databrickscfg), nunca neste repositório.
+      profile: free

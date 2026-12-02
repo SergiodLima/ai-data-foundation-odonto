@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    "databricks.yml": "yaml",
+    "*.job.yml": "yaml"
+  },
+  "python.analysis.extraPaths": ["notebooks"],
+  "editor.rulers": [120]
+}

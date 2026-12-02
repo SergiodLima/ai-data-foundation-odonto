@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "databricks.databricks",
+    "anthropic.claude-code",
+    "ms-python.python",
+    "redhat.vscode-yaml"
+  ]
+}

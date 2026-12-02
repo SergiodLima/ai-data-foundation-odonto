@@ -1,0 +1,53 @@
+# Job que executa o case de ponta a ponta em computação serverless (a única opção do Free Edition).
+# Sem bloco de cluster: as tarefas de notebook rodam em serverless.
+# O Free Edition aceita até 5 tarefas simultâneas; aqui no máximo 2 rodam em paralelo.
+
+resources:
+  jobs:
+    ai_data_foundation:
+      name: ai-data-foundation-odonto
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: bronze
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_dados_sinteticos.py
+
+        - task_key: ato1_ia_sem_fundacao
+          depends_on: [{task_key: bronze}]
+          notebook_task:
+            notebook_path: ../notebooks/02_ato1_ia_sem_fundacao.py
+
+        - task_key: silver
+          depends_on: [{task_key: bronze}]
+          notebook_task:
+            notebook_path: ../notebooks/03_silver_padronizacao.py
+
+        - task_key: mdm
+          depends_on: [{task_key: silver}]
+          notebook_task:
+            notebook_path: ../notebooks/04_mdm_golden_record.py
+
+        - task_key: documentos
+          depends_on: [{task_key: bronze}]
+          notebook_task:
+            notebook_path: ../notebooks/05_documentos_para_ia.py
+
+        - task_key: contratos_uso
+          depends_on: [{task_key: mdm}, {task_key: documentos}]
+          notebook_task:
+            notebook_path: ../notebooks/06_contratos_e_uso.py
+
+        - task_key: qualidade
+          depends_on: [{task_key: contratos_uso}]
+          notebook_task:
+            notebook_path: ../notebooks/07_qualidade_dados.py
+
+        - task_key: governanca
+          depends_on: [{task_key: qualidade}]
+          notebook_task:
+            notebook_path: ../notebooks/08_governanca_unity_catalog.py
+
+        - task_key: ato3_ia_com_fundacao
+          depends_on: [{task_key: governanca}, {task_key: ato1_ia_sem_fundacao}]
+          notebook_task:
+            notebook_path: ../notebooks/09_ato3_ia_com_fundacao.py
