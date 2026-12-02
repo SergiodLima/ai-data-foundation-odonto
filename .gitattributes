@@ -1,0 +1,2 @@
+# Quebras de linha LF em todos os arquivos de texto (padrão dos notebooks no Databricks)
+* text=auto eol=lf
