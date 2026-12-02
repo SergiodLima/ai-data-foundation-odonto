@@ -45,8 +45,12 @@ Versão 2 (histórico na seção [Histórico de versões](#histórico-de-versõe
 
 Modelo: `databricks-meta-llama-3-3-70b-instruct` (Databricks Foundation Model APIs via `ai_query`, temperatura 0). Resposta certa = cobertura certa **e** dias de carência certos (tolerância de 1 dia).
 
-Como ler: a diferença entre **1 → 3a** mostra o efeito do **dado** (pessoa certa, plano certo, regra vigente).
-A diferença entre **3a → 3b** mostra o efeito de tirar a **conta** do LLM.
+Como ler:
+
+- **1 → 3a (efeito do dado):** de 70% para 73,3% no total. O ganho aparece onde o problema era identificar a pessoa: homônimos sobem de 88,9% para 100%.
+  Mas dado certo não basta quando a resposta depende de conta: em carência recente, o 3a fica em 8,3%, igual ao ato 1.
+- **3a → 3b (efeito de tirar a conta do LLM):** de 73,3% para 100%. Carência recente vai de 8,3% para 100% e mudança de plano, de 73,3% para 100%.
+  Com os fatos governados, a IA ainda erra os dias de carência; quando os cálculos chegam prontos do pipeline, ela só interpreta e acerta tudo.
 As tabelas por tipo de caso (cobertura e carência separadas) ficam em `ato1_metricas` e `ato3_metricas`.
 
 ### Ato 2: antes x depois da fundação
